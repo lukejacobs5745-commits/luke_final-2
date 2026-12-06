@@ -1,0 +1,1127 @@
+/* ==========================================================================
+   Chasing the Sky: main stylesheet
+   The layout follows the Bootstrap "Heroes" example used as this project's
+   template (sticky navbar, centered hero, divider bars, feature rows, cards,
+   dark band, contact strip), rewritten by hand with no framework.
+
+   Contents
+   1. Theme variables (light and dark)
+   2. Base elements
+   3. Utilities
+   4. Navigation bar
+   5. Buttons and links
+   6. Hero, sections and dividers
+   7. Feature rows and cards
+   8. Band, contact strip and footer
+   9. Gallery and lightbox
+   10. Safety tips and tables
+   11. Forms
+   12. Theme switcher
+   13. Media queries (responsive layout)
+   ========================================================================== */
+
+/* 1. Theme variables ------------------------------------------------------ */
+
+:root {
+  --bg: #ffffff;
+  --bg-alt: #f3f5f7;
+  --surface: #ffffff;
+  --text: #212529;
+  --text-strong: #101316;
+  --muted: #5a6169;
+  --border: #d9dee3;
+  --accent: #1d5c9e;
+  --accent-hover: #164878;
+  --accent-contrast: #ffffff;
+  --accent-soft: #e6eff8;
+  --danger: #b02a37;
+  --warn-bg: #fff6dc;
+  --warn-border: #c98a00;
+  --divider-bg: #eceff2;
+  --divider-line: #d3d8dd;
+  --band-bg: #1a1e23;
+  --band-text: #c4ccd4;
+  --font: "Times New Roman", Times, serif;
+  --radius: 0.5rem;
+  --container: 1140px;
+  color-scheme: light;
+}
+
+/* Dark theme: chosen in the theme switcher, or by the system when "Auto" */
+:root[data-theme="dark"] {
+  --bg: #14171a;
+  --bg-alt: #1d2125;
+  --surface: #1a1e22;
+  --text: #dce1e6;
+  --text-strong: #f6f8fa;
+  --muted: #a6afb8;
+  --border: #353c43;
+  --accent: #82b6ee;
+  --accent-hover: #a9cdf4;
+  --accent-contrast: #0b1724;
+  --accent-soft: #1b2a3a;
+  --danger: #f1a7ae;
+  --warn-bg: #2e2612;
+  --warn-border: #d9a432;
+  --divider-bg: #191c20;
+  --divider-line: #2c3238;
+  --band-bg: #0c0e10;
+  --band-text: #b4bdc6;
+  color-scheme: dark;
+}
+
+/* 2. Base elements -------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem; /* keeps anchored headings clear of the sticky navbar */
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--text-strong);
+  font-weight: 500;
+  line-height: 1.2;
+  margin: 0 0 0.75rem;
+}
+
+h2 {
+  font-size: 1.75rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* 3. Utilities ------------------------------------------------------------ */
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.narrow {
+  max-width: 40rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.svg-sprite {
+  display: none;
+}
+
+.icon {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  fill: currentColor;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 2000;
+  padding: 0.6rem 1rem;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 1rem;
+  color: var(--accent-contrast);
+}
+
+/* Large "display" headings, like Bootstrap's .display-* classes */
+.display {
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.display-sm {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+}
+
+.lead {
+  font-size: 1.25rem;
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 4. Navigation bar ------------------------------------------------------- */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0.6rem 1.5rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-strong);
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+
+.brand:hover {
+  color: var(--accent);
+}
+
+.nav-menu {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-link {
+  display: block;
+  padding: 0.5rem 0.85rem;
+  color: var(--muted);
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  color: var(--text-strong);
+  background: var(--accent-soft);
+}
+
+.nav-link[aria-current="page"] {
+  color: var(--text-strong);
+  font-weight: 400;
+}
+
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  background: transparent;
+  color: var(--text-strong);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.nav-toggle .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+}
+
+/* 5. Buttons and links ---------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.25rem;
+  border: 2px solid var(--accent);
+  font: inherit;
+  font-weight: 400;
+  line-height: 1.5;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--accent-contrast);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--accent);
+}
+
+.btn-outline:hover {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.btn-lg {
+  padding: 0.8rem 1.6rem;
+  font-size: 1.1rem;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.text-center .btn-row,
+.hero .btn-row,
+.page-header .btn-row,
+.band .btn-row {
+  justify-content: center;
+}
+
+/* A bordered list of links, echoing the template's boxed link style */
+.link-list {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link-list a {
+  display: block;
+  padding: 0.6rem 1rem;
+  border: 2px solid var(--accent);
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.link-list a:hover {
+  background: var(--accent-soft);
+}
+
+.ext-mark {
+  font-size: 0.85em;
+}
+
+/* 6. Hero, sections and dividers ------------------------------------------ */
+
+.hero {
+  padding: 4rem 1.5rem 3.5rem;
+  text-align: center;
+}
+
+.hero-img {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto 2.5rem;
+}
+
+.page-header {
+  padding: 3.5rem 1.5rem 2.5rem;
+  text-align: center;
+}
+
+.section {
+  padding: 4rem 1.5rem;
+}
+
+/* The grey bar between sections, from the template's .b-example-divider */
+.divider {
+  height: 3rem;
+  background: var(--divider-bg);
+  border-top: 1px solid var(--divider-line);
+  border-bottom: 1px solid var(--divider-line);
+}
+
+/* 7. Feature rows and cards ----------------------------------------------- */
+
+.feature {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+.feature-media img {
+  width: 100%;
+}
+
+.card-section {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+.card-row {
+  display: grid;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.card-text {
+  padding: 2rem;
+}
+
+.card-media img {
+  width: 100%;
+  height: 100%;
+  max-height: 26rem;
+  object-fit: cover;
+}
+
+/* 8. Band, contact strip and footer --------------------------------------- */
+
+.band {
+  padding: 4.5rem 1.5rem;
+  background: var(--band-bg);
+  color: var(--band-text);
+  text-align: center;
+}
+
+.band h2 {
+  color: #ffffff;
+}
+
+.band .btn-primary {
+  --accent: #82b6ee;
+  --accent-hover: #a9cdf4;
+  --accent-contrast: #0b1724;
+}
+
+.contact-strip {
+  padding: 2.5rem 1.5rem;
+  background: var(--accent-soft);
+  text-align: center;
+}
+
+.contact-strip h2 {
+  font-size: 1.4rem;
+}
+
+.source-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.source-links a {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.source-links a:hover {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.site-footer {
+  padding: 2rem 1.5rem 5rem;
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.25rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer a {
+  color: var(--muted);
+}
+
+.site-footer a:hover {
+  color: var(--accent);
+}
+
+/* 9. Gallery and lightbox ------------------------------------------------- */
+
+.gallery {
+  display: grid;
+  gap: 2rem;
+  padding-bottom: 4rem;
+}
+
+.photo-card {
+  margin: 0;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.photo-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: zoom-in;
+}
+
+.photo-btn img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.photo-btn:hover img,
+.photo-btn:focus-visible img {
+  transform: scale(1.03);
+}
+
+.photo-btn:focus-visible {
+  outline-offset: -4px;
+}
+
+.photo-card figcaption {
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.photo-card h2 {
+  font-size: 1.3rem;
+}
+
+.photo-card p:last-child {
+  margin-bottom: 0;
+}
+
+.lightbox {
+  width: min(94vw, 1100px);
+  max-height: 94vh;
+  padding: 0;
+  background: var(--surface);
+  color: var(--text);
+  border: 0;
+}
+
+.lightbox::backdrop {
+  background: rgba(5, 8, 12, 0.82);
+}
+
+.lightbox figure {
+  margin: 0;
+}
+
+.lightbox img {
+  width: 100%;
+  max-height: 78vh;
+  object-fit: contain;
+  background: #000000;
+}
+
+.lightbox figcaption {
+  padding: 1rem 4rem 1.25rem 1.5rem;
+  font-weight: 400;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: rgba(0, 0, 0, 0.65);
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* 10. Safety tips and tables ---------------------------------------------- */
+
+.tip-grid {
+  display: grid;
+  gap: 1.25rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tip {
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.tip p {
+  margin: 0;
+}
+
+.callout {
+  padding: 1.25rem 1.5rem;
+  background: var(--warn-bg);
+}
+
+.callout {
+  margin-bottom: 1.5rem;
+}
+
+.hint-text {
+  margin-top: 0.75rem;
+  color: var(--muted);
+}
+
+.callout p:last-child {
+  margin-bottom: 0;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin: 1.5rem 0 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+caption {
+  padding: 1rem 1.25rem 0.5rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+thead th {
+  color: var(--text-strong);
+  border-bottom: 2px solid var(--text-strong);
+  white-space: nowrap;
+}
+
+tbody tr:nth-child(even) {
+  background: var(--bg-alt);
+}
+
+tbody tr:last-child th,
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+td.tabular,
+th.tabular {
+  white-space: nowrap;
+}
+
+
+.resource-list {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resource-list li {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.resource-list a {
+  font-weight: 400;
+}
+
+.resource-list p {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+}
+
+/* 11. Forms --------------------------------------------------------------- */
+
+.form-layout {
+  display: grid;
+  gap: 2.5rem;
+  padding-bottom: 4rem;
+}
+
+.report-form {
+  padding: 2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.form-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-bottom: 1rem;
+  color: var(--text-strong);
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+
+.field label,
+.field .label {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--text-strong);
+  font-weight: 400;
+}
+
+.field .hint {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.req {
+  color: var(--danger);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="date"],
+select,
+textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.75rem;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--muted);
+  font: inherit;
+}
+
+textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent);
+  outline: 3px solid var(--accent-soft);
+  outline-offset: 0;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 1px;
+}
+
+[aria-invalid="true"] {
+  border-color: var(--danger);
+  border-width: 2px;
+}
+
+.field-error {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--danger);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.field-error:empty {
+  display: none;
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.check input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.2rem 0 0;
+  accent-color: var(--accent);
+}
+
+.check label {
+  margin: 0;
+  font-weight: 400;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.form-status {
+  margin-top: 1.5rem;
+}
+
+.form-status:empty {
+  display: none;
+}
+
+.form-status .summary {
+  padding: 1.25rem 1.5rem;
+  background: var(--accent-soft);
+}
+
+.form-status dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.35rem 1rem;
+  margin: 0.75rem 0 0;
+}
+
+.form-status dt {
+  font-weight: 500;
+}
+
+.form-status dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.aside-panel h2 {
+  font-size: 1.4rem;
+}
+
+.aside-panel ul {
+  padding-left: 1.2rem;
+}
+
+.aside-panel li {
+  margin-bottom: 0.5rem;
+}
+
+/* 12. Theme switcher (floating, bottom right, as in the template) --------- */
+
+.theme-switch {
+  display: none; /* shown only when JavaScript is running */
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1500;
+}
+
+.js .theme-switch {
+  display: block;
+}
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border: 2px solid var(--accent-contrast);
+  cursor: pointer;
+}
+
+.theme-toggle .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.theme-menu {
+  position: absolute;
+  right: 0;
+  bottom: 3.5rem;
+  min-width: 10rem;
+  margin: 0;
+  padding: 0.4rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  list-style: none;
+}
+
+.theme-menu[hidden] {
+  display: none;
+}
+
+.theme-menu button {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  background: none;
+  color: var(--text);
+  border: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.theme-menu button:hover {
+  background: var(--accent-soft);
+}
+
+.theme-menu button[aria-pressed="true"] {
+  color: var(--accent);
+  font-weight: 400;
+}
+
+.theme-menu .check-icon {
+  margin-left: auto;
+  visibility: hidden;
+}
+
+.theme-menu button[aria-pressed="true"] .check-icon {
+  visibility: visible;
+}
+
+/* 13. Media queries ------------------------------------------------------- */
+
+/* Small phones: tighter spacing */
+@media (max-width: 575.98px) {
+  .hero {
+    padding-top: 2.5rem;
+  }
+
+  .section,
+  .band {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+
+  .lead {
+    font-size: 1.125rem;
+  }
+
+  .card-text,
+  .report-form {
+    padding: 1.5rem;
+  }
+
+  .btn-row .btn {
+    width: 100%;
+  }
+
+  /* Let table headings wrap so the description column keeps its room */
+  thead th,
+  td.tabular {
+    white-space: normal;
+  }
+
+  th,
+  td {
+    padding: 0.65rem 0.6rem;
+  }
+
+  caption {
+    padding: 0.85rem 0.6rem 0.4rem;
+  }
+}
+
+/* Phones and small tablets: collapse the navigation behind a menu button */
+@media (max-width: 899.98px) {
+  .js .nav-toggle {
+    display: inline-flex;
+  }
+
+  .js .nav-menu {
+    display: none;
+    flex-basis: 100%;
+    flex-direction: column;
+    padding: 0.5rem 0;
+  }
+
+  .js .nav-menu.is-open {
+    display: flex;
+  }
+
+
+  /* Without JavaScript the links simply wrap under the brand */
+  .nav-menu {
+    flex-wrap: wrap;
+  }
+}
+
+/* Tablets and up: two-column gallery, tips and form fields */
+@media (min-width: 600px) {
+  .gallery,
+  .tip-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .form-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .field-wide {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Desktops: side-by-side feature rows and cards */
+@media (min-width: 900px) {
+  .feature {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+
+  .feature-media {
+    order: 2; /* image on the right, like the template's row-reverse */
+  }
+
+  .card-row {
+    grid-template-columns: 7fr 5fr;
+    align-items: stretch;
+  }
+
+  .card-text {
+    padding: 3rem;
+  }
+
+  /* The text sets the card's height; the photo fills the space beside it */
+  .card-media {
+    position: relative;
+    min-height: 20rem;
+  }
+
+  .card-media img {
+    position: absolute;
+    inset: 0;
+    max-height: none;
+  }
+
+  .tip-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .form-layout {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+  }
+}
+
+/* Respect visitors who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+
+/* Printing: drop interactive chrome */
+@media print {
+  .navbar,
+  .theme-switch,
+  .divider,
+  .skip-link {
+    display: none !important;
+  }
+}

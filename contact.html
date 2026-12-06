@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Send a storm report or story to Chasing the Sky.">
+  <title>Share a Storm Report | Chasing the Sky</title>
+  <link rel="stylesheet" href="css/styles.css?v=6">
+  <script src="js/theme.js?v=6"></script>
+  <script src="js/main.js?v=6" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-menu" viewBox="0 0 24 24">
+      <path stroke-width="2" stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 16 16">
+      <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/>
+    </symbol>
+    <symbol id="icon-auto" viewBox="0 0 16 16">
+      <path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z"/>
+    </symbol>
+    <symbol id="icon-moon" viewBox="0 0 16 16">
+      <path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
+    </symbol>
+    <symbol id="icon-sun" viewBox="0 0 16 16">
+      <path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>
+    </symbol>
+  </svg>
+
+  <header class="navbar">
+    <nav class="navbar-inner" aria-label="Main">
+      <a class="brand" href="index.html">
+        Chasing the Sky
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+        <svg class="icon" aria-hidden="true"><use href="#icon-menu"></use></svg>
+        <span class="visually-hidden">Menu</span>
+      </button>
+      <ul class="nav-menu" id="site-menu">
+        <li><a class="nav-link" href="index.html">Home</a></li>
+        <li><a class="nav-link" href="gallery.html">Gallery</a></li>
+        <li><a class="nav-link" href="safety.html">Safety</a></li>
+        <li><a class="nav-link" href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <div class="page-header">
+      <h1 class="display">Share a Storm Report</h1>
+      <div class="narrow">
+        <p class="lead">Saw a shelf cloud roll in, or found hail on your doorstep? Tell me about it. Fields marked with an asterisk (<span class="req">*</span>) are required.</p>
+      </div>
+    </div>
+
+    <div class="container form-layout">
+      <div>
+        <div class="callout">
+          <p><strong>Is severe weather happening right now?</strong> Call 911 if anyone is in danger, and follow the warnings from your local National Weather Service office. This form is for sharing photos and stories once the storm has passed.</p>
+        </div>
+
+        <form class="report-form" id="report-form" action="#" method="post">
+          <fieldset>
+            <legend>Your storm report</legend>
+            <div class="form-grid">
+              <div class="field">
+                <label for="name">Name <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+                <span class="field-error" id="name-error"></span>
+              </div>
+              <div class="field">
+                <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+                <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+                <span class="field-error" id="email-error"></span>
+              </div>
+              <div class="field">
+                <label for="location">Where did you see it? <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="location" name="location" required aria-describedby="location-hint location-error">
+                <span class="hint" id="location-hint">Town and state, for example Wichita, Kansas</span>
+                <span class="field-error" id="location-error"></span>
+              </div>
+              <div class="field">
+                <label for="date">Date</label>
+                <input type="date" id="date" name="date" aria-describedby="date-error">
+                <span class="field-error" id="date-error"></span>
+              </div>
+              <div class="field field-wide">
+                <label for="event">Type of weather <span class="req" aria-hidden="true">*</span></label>
+                <select id="event" name="event" required aria-describedby="event-error">
+                  <option value="">Choose one</option>
+                  <option value="hail">Hail</option>
+                  <option value="wind">Damaging wind</option>
+                  <option value="flood">Flooding</option>
+                  <option value="tornado">Funnel cloud or tornado</option>
+                  <option value="structure">Shelf cloud or storm structure</option>
+                  <option value="lightning">Lightning</option>
+                  <option value="other">Something else</option>
+                </select>
+                <span class="field-error" id="event-error"></span>
+              </div>
+              <div class="field field-wide">
+                <label for="message">What did you see? <span class="req" aria-hidden="true">*</span></label>
+                <textarea id="message" name="message" rows="6" maxlength="500" required aria-describedby="message-count message-error"></textarea>
+                <span class="hint" id="message-count">0 of 500 characters</span>
+                <span class="field-error" id="message-error"></span>
+              </div>
+              <div class="field field-wide check">
+                <input type="checkbox" id="updates" name="updates" value="yes">
+                <label for="updates">Email me when new storm photos are added to the gallery</label>
+              </div>
+            </div>
+          </fieldset>
+          <div class="form-actions">
+            <button class="btn btn-primary btn-lg" type="submit">Send report</button>
+            <button class="btn btn-outline btn-lg" type="reset">Clear form</button>
+          </div>
+          <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <aside class="aside-panel" aria-labelledby="tips-heading">
+        <h2 id="tips-heading">What makes a good report</h2>
+        <ul>
+          <li><strong>Where and when.</strong> The nearest town and the date help match your report to the storm.</li>
+          <li><strong>Size.</strong> Compare hail to a coin or a ball. The <a href="safety.html#hail-sizes">hail size chart</a> can help.</li>
+          <li><strong>What changed.</strong> Note wind damage, flooding depth or anything unusual about the clouds.</li>
+          <li><strong>Stay safe first.</strong> Only take photos from a safe place. No picture is worth the risk.</li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="Footer">
+      <ul class="footer-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="safety.html">Safety</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+    <p>Copyright &copy; 2026 Chasing the Sky. All rights reserved.</p>
+    <p>For official forecasts and warnings, visit the <a href="https://www.weather.gov/" target="_blank" rel="noopener">National Weather Service <span class="ext-mark" aria-hidden="true">&#8599;</span><span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
+  </footer>
+
+  <div class="theme-switch">
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-expanded="false" aria-controls="theme-menu" aria-label="Change color theme">
+      <svg class="icon" aria-hidden="true"><use href="#icon-sun"></use></svg>
+    </button>
+    <ul class="theme-menu" id="theme-menu" hidden>
+      <li><button type="button" data-theme-value="light" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#icon-sun"></use></svg>Light<svg class="icon check-icon" aria-hidden="true"><use href="#icon-check"></use></svg></button></li>
+      <li><button type="button" data-theme-value="dark" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-moon"></use></svg>Dark<svg class="icon check-icon" aria-hidden="true"><use href="#icon-check"></use></svg></button></li>
+      <li><button type="button" data-theme-value="auto" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-auto"></use></svg>Auto<svg class="icon check-icon" aria-hidden="true"><use href="#icon-check"></use></svg></button></li>
+    </ul>
+  </div>
+</body>
+</html>

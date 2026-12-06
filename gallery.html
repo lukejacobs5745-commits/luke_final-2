@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Photos of a striated storm, a shelf cloud, coastal flooding and hail, with notes on what to look for in each.">
+  <title>Storm Gallery | Chasing the Sky</title>
+  <link rel="stylesheet" href="css/styles.css?v=6">
+  <script src="js/theme.js?v=6"></script>
+  <script src="js/main.js?v=6" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-menu" viewBox="0 0 24 24">
+      <path stroke-width="2" stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 16 16">
+      <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/>
+    </symbol>
+    <symbol id="icon-auto" viewBox="0 0 16 16">
+      <path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z"/>
+    </symbol>
+    <symbol id="icon-moon" viewBox="0 0 16 16">
+      <path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
+    </symbol>
+    <symbol id="icon-sun" viewBox="0 0 16 16">
+      <path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>
+    </symbol>
+  </svg>
+
+  <header class="navbar">
+    <nav class="navbar-inner" aria-label="Main">
+      <a class="brand" href="index.html">
+        Chasing the Sky
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+        <svg class="icon" aria-hidden="true"><use href="#icon-menu"></use></svg>
+        <span class="visually-hidden">Menu</span>
+      </button>
+      <ul class="nav-menu" id="site-menu">
+        <li><a class="nav-link" href="index.html">Home</a></li>
+        <li><a class="nav-link" href="gallery.html" aria-current="page">Gallery</a></li>
+        <li><a class="nav-link" href="safety.html">Safety</a></li>
+        <li><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <div class="page-header">
+      <h1 class="display">Storm Gallery</h1>
+      <div class="narrow">
+        <p class="lead">Four storms, four very different kinds of severe weather. Select any photo to see it larger.</p>
+      </div>
+    </div>
+
+    <div class="container gallery">
+      <figure class="photo-card" id="photo-storm-highway">
+        <button class="photo-btn" type="button" data-full="images/storm-highway.jpg" data-width="1200" data-height="900" data-title="Striated storm over the highway">
+          <span class="visually-hidden">Enlarge photo: </span>
+          <img src="images/storm-highway-thumb.jpg" width="600" height="450" loading="lazy"
+            alt="A wide, dark storm with smooth, layered bands hangs low over a straight two-lane highway running through flat, open fields.">
+        </button>
+        <figcaption>
+          <p class="eyebrow">Storm structure</p>
+          <h2>Striated storm over the highway</h2>
+          <p>Smooth, layered bands wrap around the base of this storm as it sits over an empty two-lane road. Banding like this, called striations, is often a sign that the storm's updraft is rotating.</p>
+        </figcaption>
+      </figure>
+      <figure class="photo-card" id="photo-shelf-cloud">
+        <button class="photo-btn" type="button" data-full="images/shelf-cloud.jpg" data-width="1200" data-height="900" data-title="Shelf cloud at the crossroads">
+          <span class="visually-hidden">Enlarge photo: </span>
+          <img src="images/shelf-cloud-thumb.jpg" width="600" height="450" loading="lazy"
+            alt="A long, layered shelf cloud rolls low over a green field and gravel crossroads, with a thin band of evening light on the horizon.">
+        </button>
+        <figcaption>
+          <p class="eyebrow">Gust front</p>
+          <h2>Shelf cloud at the crossroads</h2>
+          <p>A shelf cloud spreads across the fields while the last of the evening light breaks through on the horizon. It marks the leading edge of cool air rushing out of the storm, so strong, gusty wind usually arrives right behind it.</p>
+        </figcaption>
+      </figure>
+      <figure class="photo-card" id="photo-coastal-flood">
+        <button class="photo-btn" type="button" data-full="images/coastal-flood.jpg" data-width="1200" data-height="784" data-title="Flooded coastal street">
+          <span class="visually-hidden">Enlarge photo: </span>
+          <img src="images/coastal-flood-thumb.jpg" width="600" height="392" loading="lazy"
+            alt="Floodwater covers an entire street lined with raised beach houses, utility poles and patio tables under a gray sky.">
+        </button>
+        <figcaption>
+          <p class="eyebrow">Flooding</p>
+          <h2>Flooded coastal street</h2>
+          <p>Floodwater covers a street of raised homes from curb to curb. It looks calm, but just six inches of fast-moving water can knock an adult off their feet, and about a foot of rushing water can carry away most cars.</p>
+        </figcaption>
+      </figure>
+      <figure class="photo-card" id="photo-hail">
+        <button class="photo-btn" type="button" data-full="images/hail.jpg" data-width="900" data-height="1200" data-title="Hail in hand">
+          <span class="visually-hidden">Enlarge photo: </span>
+          <img src="images/hail-thumb.jpg" width="600" height="800" loading="lazy"
+            alt="An open hand holds about ten small, round white hailstones above a wet porch with a black iron railing and fallen leaves.">
+        </button>
+        <figcaption>
+          <p class="eyebrow">Hail</p>
+          <h2>Hail in hand</h2>
+          <p>A handful of hailstones collected from the front steps after a storm passed. The National Weather Service calls hail severe once it reaches one inch across, about the size of a quarter. These stones are smaller than that, but still came down hard.</p>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="divider"></div>
+
+    <section class="band" aria-labelledby="more-title">
+      <h2 id="more-title" class="display display-sm">Know What You Are Looking At</h2>
+      <div class="narrow">
+        <p class="lead">Learn how tornado damage and hail size are measured, and how to stay safe when storms like these roll in.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary btn-lg" href="safety.html">Read the safety guide</a>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-caption">
+      <button class="lightbox-close" type="button" aria-label="Close photo">&times;</button>
+      <figure>
+        <img id="lightbox-img" src="images/storm-highway.jpg" width="1200" height="900" loading="lazy" alt="">
+        <figcaption id="lightbox-caption">Photo</figcaption>
+      </figure>
+    </dialog>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="Footer">
+      <ul class="footer-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="gallery.html" aria-current="page">Gallery</a></li>
+        <li><a href="safety.html">Safety</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <p>Copyright &copy; 2026 Chasing the Sky. All rights reserved.</p>
+    <p>For official forecasts and warnings, visit the <a href="https://www.weather.gov/" target="_blank" rel="noopener">National Weather Service <span class="ext-mark" aria-hidden="true">&#8599;</span><span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
+  </footer>
+
+  <div class="theme-switch">
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-expanded="false" aria-controls="theme-menu" aria-label="Change color theme">
+      <svg class="icon" aria-hidden="true"><use href="#icon-sun"></use></svg>
+    </button>
+    <ul class="theme-menu" id="theme-menu" hidden>
+      <li><button type="button" data-theme-value="light" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#icon-sun"></use></svg>Light<svg class="icon check-icon" aria-hidden="true"><use href="#icon-check"></use></svg></button></li>
+      <li><button type="button" data-theme-value="dark" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-moon"></use></svg>Dark<svg class="icon check-icon" aria-hidden="true"><use href="#icon-check"></use></svg></button></li>
+      <li><button type="button" data-theme-value="auto" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-auto"></use></svg>Auto<svg class="icon check-icon" aria-hidden="true"><use href="#icon-check"></use></svg></button></li>
+    </ul>
+  </div>
+</body>
+</html>
